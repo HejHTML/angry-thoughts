@@ -1,0 +1,128 @@
+:root {
+  --bg: #fff4ec;
+  --surface: #ffffff;
+  --text: #2b1a14;
+  --muted: #8a6f63;
+  --accent: #e8422f;
+  --border: #f0d5c6;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1311;
+    --surface: #2a1c18;
+    --text: #fbeee6;
+    --muted: #b79b8e;
+    --accent: #ff6a54;
+    --border: #46302a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+main { max-width: 560px; margin: 0 auto; padding: 40px 20px 80px; }
+
+h1 { font-size: 2rem; margin: 0 0 6px; }
+
+.sub { color: var(--muted); margin: 0 0 24px; }
+
+form { display: flex; gap: 8px; margin-bottom: 28px; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+input:focus { outline: none; border-color: var(--accent); }
+
+.send {
+  padding: 0 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.send:disabled { opacity: 0.45; cursor: default; }
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.thought {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  aspect-ratio: 1;
+  max-width: 100%;
+  padding: 22px;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  background: var(--surface);
+  color: var(--text);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  animation: pop 0.3s ease-out;
+}
+
+.thought:hover { transform: scale(1.02) rotate(-0.5deg); }
+
+.thought.boom { animation: boom 0.45s ease-in forwards; pointer-events: none; }
+
+.hint { color: var(--muted); font-size: 0.9rem; margin-top: 4px; flex-basis: 100%; text-align: center; }
+
+.empty { color: var(--muted); text-align: center; padding: 24px 0; flex-basis: 100%; }
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes boom {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.12) rotate(-3deg); }
+  55% { transform: scale(1.25) rotate(3deg); filter: brightness(1.3); }
+  100% { transform: scale(1.9); opacity: 0; filter: blur(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thought, .thought.boom { animation-duration: 0.01s; }
+}
